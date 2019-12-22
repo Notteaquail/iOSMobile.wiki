@@ -9,7 +9,7 @@ Welcome to the iOSMobile wiki!
 游戏的趣味性在于在性价比高但是难抓取的钻石（一般周围布满石头）、有一定风险的幸运袋和性价比略低但好抓取的金块（体积大）之间快速做抉择。
 
 ## 游戏功能点分析
-1. 钩子的摆动和下钩动作
+1.钩子的摆动和下钩动作
 钩子实现为SKSpriteNode节点，通过旋转Action和移动Action控制摆动和下钩；
 钩子的逻辑如下：
 * 进入关卡后，钩子重复摆动动作
@@ -53,6 +53,24 @@ SKAction包含一个duration属性和speed属性，duration属性定义一个动
 8.触屏事件
 分为关卡触屏和其他按钮触屏操作；关卡触屏不需要关注触屏的位置，但要控制一次点击过后到钩子回到原点之前，其他点击无效，以防止同时多次下钩事件；按钮触屏操作则要读取触屏位置，并判断是否在某个按钮的响应范围内。
 
+9.音乐
+实现了一个音乐管理类MusicManager；
+主要的音乐分为四个：关卡背景音乐、菜单背景音乐、初始场景转换音乐、结束场景转换音乐
+所以对应在MusicManager中实现了四个成员变量，以关卡背景音乐为例：
+`
+var bgmPlayer: AVAudioPlayer = {
+            var player:AVAudioPlayer?
+            let mp3Path = Bundle.main.path(forResource: "level-bg", ofType: "mp3")
+            let pathURL = NSURL.fileURL(withPath: mp3Path!)
+            do {
+                try player = AVAudioPlayer(contentsOf: pathURL)
+            } catch {
+                print(error)
+            }
+            return player!
+        }()
+`
+四个变量均为AVAudioPlayer类型，设置好其URL即可方便使用。
 
 ## 难点
 1.下钩延长绳子问题（未解决）
