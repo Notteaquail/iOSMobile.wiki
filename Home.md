@@ -50,6 +50,15 @@ SKAction包含一个duration属性和speed属性，duration属性定义一个动
 ### 商店界面
 商店界面由自定义类Store管理，store类包含store主节点和两个StoreProductNode数组，分别保存现有商品和已购买物品（商店界面的所有商品类型StoreProductNode也是SKSpriteNode的子类，包含商品类型type，商品价格price两个额外属性）；商店所有物品均为store主节点的child，商品的种类、数量和价格均由随机函数决定，并且每次商店出现重新刷新。
 
+商品类型和功能：
+* 幸运四叶草：提升幸运袋的价值
+* 钻石药水：提升钻石价值
+* 石头图谱：提升石头价值
+* 炸药：炸掉正在拉回的物品
+* 时间锦囊：增加下一关的时间
+* 力量药水：增加矿工的力量（下一关矿工拉回任何物体的速度和钻石一样）
+
+（除炸药外所有的商品均只在下一关起效，炸药使用一次后失效，否则一直存在）
 
 ### 转换界面
 包括进入关卡时的目标提示界面和完成一个关卡后的失败或成功界面
@@ -68,7 +77,8 @@ SKAction包含一个duration属性和speed属性，duration属性定义一个动
 实现了一个音乐管理类MusicManager；
 主要的音乐分为四个：关卡背景音乐、菜单背景音乐、初始场景转换音乐、结束场景转换音乐
 所以对应在MusicManager中实现了四个成员变量，以关卡背景音乐为例：
-![音乐变量代码](https://github.com/Notteaquail/iOSMobile/blob/master/music.PNG)
+
+![背景音乐变量代码](https://github.com/Notteaquail/iOSMobile/blob/master/music.PNG)
 
 四个变量均为AVAudioPlayer类型，设置好其URL即可方便使用。
 
