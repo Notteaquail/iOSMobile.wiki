@@ -57,19 +57,8 @@ SKAction包含一个duration属性和speed属性，duration属性定义一个动
 实现了一个音乐管理类MusicManager；
 主要的音乐分为四个：关卡背景音乐、菜单背景音乐、初始场景转换音乐、结束场景转换音乐
 所以对应在MusicManager中实现了四个成员变量，以关卡背景音乐为例：
-`
-var bgmPlayer: AVAudioPlayer = {
-            var player:AVAudioPlayer?
-            let mp3Path = Bundle.main.path(forResource: "level-bg", ofType: "mp3")
-            let pathURL = NSURL.fileURL(withPath: mp3Path!)
-            do {
-                try player = AVAudioPlayer(contentsOf: pathURL)
-            } catch {
-                print(error)
-            }
-            return player!
-        }()
-`
+
+
 四个变量均为AVAudioPlayer类型，设置好其URL即可方便使用。
 
 ## 难点
